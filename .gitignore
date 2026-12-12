@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.local
 *.old
+
+# Segredos (credenciais do banco)
+.env

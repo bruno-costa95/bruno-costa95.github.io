@@ -1,0 +1,53 @@
+.cookies {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  /* Abaixo da gaveta do menu (99 a 101), para não cobri-la quando aberta. */
+  z-index: 98;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm);
+  width: 100%;
+  padding: var(--md);
+  background: #222;
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+/* Precisa vir depois de .cookies: as duas têm a mesma especificidade. */
+.cookies-hidden {
+  display: none;
+}
+
+.cookies-link {
+  text-decoration: underline;
+}
+
+.cookies-actions {
+  display: flex;
+  gap: var(--sm);
+}
+
+/* Mesmo destaque para as duas opções: recusar deve ser tão fácil quanto aceitar. */
+.cookies-actions button {
+  min-height: 2.75rem;
+  padding: var(--sm) var(--md);
+  border: 1px solid #fff;
+  border-radius: var(--sm);
+  color: #fff;
+  cursor: pointer;
+}
+
+.cookies-actions button:hover {
+  background-color: #444;
+}
+
+@media (min-width: 1024px) {
+  .cookies {
+    left: var(--sidebar-width);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(100% - var(--sidebar-width));
+  }
+}

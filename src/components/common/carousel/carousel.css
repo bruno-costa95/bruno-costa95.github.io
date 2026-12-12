@@ -1,0 +1,155 @@
+/* Mobile first: um card em destaque, com as bordas dos vizinhos visíveis. */
+.carousel {
+  /* cqi é relativo ao carrossel, não à tela: no desktop o menu fixo ocupa parte dela. */
+  container-type: inline-size;
+  width: 100%;
+}
+
+.carousel-track {
+  --slide-width: min(76cqi, 20rem);
+
+  position: relative; /* referência do offsetLeft usado em carousel.js */
+  display: flex;
+  gap: var(--sm);
+  overflow-x: auto;
+  /* O espaço lateral permite que o primeiro e o último card cheguem ao centro. */
+  padding: var(--md) calc((100cqi - var(--slide-width)) / 2);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-slide {
+  /* Atualizadas por carousel.js: 0 no centro, 1 no vizinho, 2 na ponta. */
+  --offset: 0;
+  --distance: 0;
+
+  position: relative;
+  flex: 0 0 var(--slide-width);
+  scroll-snap-align: center;
+}
+
+.carousel-scaler {
+  --shrink: 0.16;
+
+  height: 100%;
+  border-radius: var(--md);
+  filter: brightness(calc(1 - var(--distance) * 0.2));
+  /*
+   * Desloca os cards em direção ao centro: 9% por posição compensa o vão criado pela redução.
+   * Os da ponta recebem 36% a mais e ficam em parte atrás dos vizinhos, para os cinco caberem.
+   */
+  transform: translateX(calc(var(--offset) * -9% + (var(--offset) - clamp(-1, var(--offset), 1)) * -36%))
+    scale(calc(1 - var(--distance) * var(--shrink)));
+}
+
+.carousel-slide.is-active .carousel-scaler {
+  box-shadow: 0 0 0 2px #01f4fd, 0 0.75rem 2rem rgb(0 0 0 / 50%);
+}
+
+.carousel-slide:not(.is-active) {
+  cursor: pointer;
+}
+
+/* O clique em um card lateral o traz para o centro, em vez de abrir um link por engano. */
+.carousel-slide:not(.is-active) a {
+  pointer-events: none;
+}
+
+/* Só com mouse: em telas de toque o hover ficaria preso após o toque. */
+@media (hover: hover) {
+  .carousel-scaler {
+    transition: scale 0.2s ease;
+  }
+
+  .carousel-slide:not(.is-active):hover .carousel-scaler {
+    scale: 1.06;
+    filter: none;
+  }
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--sm);
+}
+
+/* 2.75rem = 44px, tamanho confortável para toque. */
+.carousel-arrow {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline: var(--sm);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  color: inherit;
+  cursor: pointer;
+}
+
+.carousel-arrow::before {
+  content: "";
+  display: block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: auto;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: translateX(-0.125rem) rotate(45deg);
+}
+
+.carousel-arrow-prev::before {
+  transform: translateX(0.125rem) rotate(-135deg);
+}
+
+.carousel-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* O botão é maior que o ponto visível para facilitar o toque. */
+.carousel-dot {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+}
+
+.carousel-dot::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 1rem;
+  background-color: #ffffff80;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-dot[aria-current]::before {
+  width: 1.375rem;
+  background-color: #01f4fd;
+}
+
+.carousel :focus-visible {
+  outline: 3px solid #01f4fd;
+  outline-offset: 2px;
+}
+
+.carousel-track:focus-visible {
+  outline-offset: -3px;
+}
+
+@container (min-width: 40rem) {
+  .carousel-track {
+    --slide-width: 18rem;
+  }
+}
+
+/* Largura suficiente para exibir os cinco projetos ao mesmo tempo. */
+@container (min-width: 50rem) {
+  .carousel-track {
+    --slide-width: clamp(15rem, 27cqi, 24rem);
+  }
+}

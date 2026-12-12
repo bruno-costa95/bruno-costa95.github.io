@@ -12,7 +12,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        links: resolve(__dirname, 'src/pages/links/links.html'),
+        links: resolve(__dirname, 'links.html'),
+        policies: resolve(__dirname, 'policies.html'),
       },
     },
   },

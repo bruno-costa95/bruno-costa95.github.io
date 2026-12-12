@@ -1,0 +1,50 @@
+.main {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.content {
+    background: var(--transparent);
+    border-radius: 20px;
+    margin: var(--md);
+    padding: var(--lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--md);
+}
+
+.policy ol, .terms ol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.policy ul, .terms ul {
+    list-style: inside;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.policies-link {
+    color: var(--secondary);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.content h1 {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    padding: var(--md);
+    text-align: center;
+}
+
+.update {
+    margin-bottom: var(--md);
+}
+
+.content h2 {
+    margin: var(--sm) 0;
+    padding-left: var(--sm);
+    font-size: 1.25rem;
+}

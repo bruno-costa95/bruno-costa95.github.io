@@ -1,0 +1,153 @@
+@import url('/src/components/common/carousel/carousel.css');
+@import url('/src/components/projectCard/projectCard.css');
+
+/* O fundo é sempre escuro, então as cores de texto não acompanham o tema do sistema. */
+.main {
+    --accent: #01F4FD;
+
+    background: linear-gradient(180deg, #020024 0%, #050449 21%, #090979 46%, #0f00b8 67%, #0e00de 85%, #0d00ff 100%);
+    color: #f3ebeb;
+}
+
+.main h2 {
+    margin-bottom: var(--md);
+    color: var(--accent);
+    font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+    line-height: 1.2;
+    text-align: center;
+}
+
+/* HERO
+////////////////////// */
+.hero {
+    display: grid;
+    /* svh desconta a barra de endereço do navegador mobile. */
+    min-height: 100svh;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: var(--md);
+    height: 100%;
+    padding: 0 var(--lg);
+}
+
+.hero-frame {
+    width: clamp(12rem, 60vw, 18rem);
+    margin-bottom: var(--md);
+}
+
+.hero-img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 100%;
+    object-fit: cover;
+    box-shadow: 0 0 20px rgb(255 255 255 / 60%);
+}
+
+.hero-title {
+    color: var(--accent);
+    font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+    line-height: 1.2;
+}
+
+.hero-text {
+    max-width: 30ch;
+    font-size: 1.125rem;
+}
+
+/* PROJECTS
+/////////////////////*/
+.projects-status {
+    padding: 0 var(--lg);
+    text-align: center;
+}
+
+/* ABOUT
+/////////////////////*/
+.about-content {
+    padding: 0 var(--lg);
+}
+
+.about-text {
+    max-width: 65ch;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* CONTACTS
+/////////////////////*/
+/* Com o rodapé, passa de meia tela, para o menu marcar "Contato" no fim da página. */
+.contacts {
+    min-height: 60svh;
+}
+
+.contacts-links {
+    display: flex;
+    justify-content: center;
+    gap: var(--lg);
+    padding-top: var(--md);
+}
+
+/* Fundo claro: as cores das marcas têm pouco contraste sobre o azul da página. */
+.contact {
+    width: 4rem;
+    height: 4rem;
+    padding: 0.875rem;
+    border-radius: 50%;
+    background-color: #fff;
+    transition: transform 0.2s ease-in-out;
+}
+
+.contact:hover {
+    transform: scale(1.1);
+}
+
+.contact:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.contact-icon {
+    width: 100%;
+    aspect-ratio: 1/1;
+}
+
+@media (min-width: 1024px) {
+    .section {
+        padding-block: 5rem;
+    }
+
+    .hero-content {
+        display: grid;
+        grid-template:
+            'title img' auto
+            'text  img' auto
+            / 1fr auto;
+        align-content: center;
+        column-gap: var(--xxl);
+        padding: 0 var(--xl);
+        text-align: right;
+    }
+
+    .hero-frame {
+        grid-area: img;
+        width: clamp(16rem, 28vw, 26rem);
+        margin: 0;
+    }
+
+    .hero-title {
+        grid-area: title;
+        align-self: end;
+    }
+
+    .hero-text {
+        grid-area: text;
+        align-self: start;
+        justify-self: end;
+    }
+}

@@ -1,0 +1,26 @@
+.footer {
+  width: 100%;
+  background-color: var(--primary);
+  color: var(--text);
+  text-align: center;
+}
+
+.footer p {
+  padding: var(--sm) var(--md);
+}
+
+.footer p:first-child {
+  padding-top: var(--lg);
+}
+
+.footer p:last-child {
+  padding-bottom: var(--lg);
+}
+
+.footer a {
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  text-decoration-thickness: 2px;
+}

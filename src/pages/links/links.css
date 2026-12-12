@@ -3,7 +3,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
     padding: 0;
 }
@@ -13,8 +13,8 @@ body {
     flex-direction: column;
     align-items: center;
     background-color: var(--inner);
+    color: var(--background); /* oposto de --inner nos dois temas */
     height: 100vh;
-    min-height: 667px;
     max-height: 932px;
     min-width: 375px;
     max-width: 480px;
@@ -28,6 +28,7 @@ body {
     flex-direction: column;
     align-items: center;
     flex-shrink: 0;
+    margin-top: -75px;
 }
 
 .background {
@@ -39,13 +40,6 @@ body {
     height: 100%;
     width: 100%;
     object-fit: cover;
-}
-
-.profile {
-    margin-top: -75px;
-    display: flex;
-    justify-content: center;
-    width: 100%;    
 }
 
 .profile-img {

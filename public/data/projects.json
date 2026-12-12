@@ -1,0 +1,93 @@
+[
+  {
+    "_id": "exemplo-03",
+    "titulo": "Projeto Exemplo 03",
+    "descricao": "Registro temporário. Substitua pela descrição de um projeto real.",
+    "status": "CONCLUIDO",
+    "versao": "1.2.0",
+    "tecnologias": ["JavaScript", "CSS"],
+    "imagem_url": "https://picsum.photos/seed/portfolio-03/800/500",
+    "repo_url": "https://github.com/bruno-costa95",
+    "demo_url": "",
+    "privado": false,
+    "criado_em": "2026-03-12T12:00:00.000Z"
+  },
+  {
+    "_id": "exemplo-07",
+    "titulo": "Projeto Exemplo 07",
+    "descricao": "Registro temporário. É o mais recente, por isso aparece no centro do carrossel.",
+    "status": "EM_DESENVOLVIMENTO",
+    "versao": "0.1.0",
+    "tecnologias": ["Node.js", "Express", "MongoDB"],
+    "imagem_url": "https://picsum.photos/seed/portfolio-07/800/500",
+    "repo_url": "https://github.com/bruno-costa95",
+    "demo_url": "https://bruno-costa95.github.io/",
+    "privado": false,
+    "criado_em": "2026-11-20T12:00:00.000Z"
+  },
+  {
+    "_id": "exemplo-01",
+    "titulo": "Projeto Exemplo 01",
+    "descricao": "Registro temporário. Por ser o mais antigo, não aparece entre os cinco principais.",
+    "status": "CONCLUIDO",
+    "versao": "1.0.0",
+    "tecnologias": ["HTML", "CSS"],
+    "imagem_url": "https://picsum.photos/seed/portfolio-01/800/500",
+    "repo_url": "https://github.com/bruno-costa95",
+    "demo_url": "",
+    "privado": false,
+    "criado_em": "2025-11-05T12:00:00.000Z"
+  },
+  {
+    "_id": "exemplo-05",
+    "titulo": "Projeto Exemplo 05",
+    "descricao": "Registro temporário. Substitua pela descrição de um projeto real.",
+    "status": "PAUSADO",
+    "versao": "0.8.0",
+    "tecnologias": ["React", "Vite"],
+    "imagem_url": "https://picsum.photos/seed/portfolio-05/800/500",
+    "repo_url": "https://github.com/bruno-costa95",
+    "demo_url": "",
+    "privado": false,
+    "criado_em": "2026-07-18T12:00:00.000Z"
+  },
+  {
+    "_id": "exemplo-06",
+    "titulo": "Projeto Exemplo 06",
+    "descricao": "Registro temporário. Substitua pela descrição de um projeto real.",
+    "status": "CONCLUIDO",
+    "versao": "2.0.0",
+    "tecnologias": ["TypeScript", "PostgreSQL"],
+    "imagem_url": "https://picsum.photos/seed/portfolio-06/800/500",
+    "repo_url": "https://github.com/bruno-costa95",
+    "demo_url": "https://bruno-costa95.github.io/",
+    "privado": false,
+    "criado_em": "2026-09-02T12:00:00.000Z"
+  },
+  {
+    "_id": "exemplo-02",
+    "titulo": "Projeto Exemplo 02",
+    "descricao": "Registro temporário. Fica fora dos cinco principais.",
+    "status": "CONCLUIDO",
+    "versao": "1.0.0",
+    "tecnologias": ["Python"],
+    "imagem_url": "https://picsum.photos/seed/portfolio-02/800/500",
+    "repo_url": "https://github.com/bruno-costa95",
+    "demo_url": "",
+    "privado": false,
+    "criado_em": "2026-01-22T12:00:00.000Z"
+  },
+  {
+    "_id": "exemplo-04",
+    "titulo": "Projeto Exemplo 04",
+    "descricao": "Registro temporário. Substitua pela descrição de um projeto real.",
+    "status": "CONCLUIDO",
+    "versao": "1.1.0",
+    "tecnologias": ["Java", "Spring"],
+    "imagem_url": "https://picsum.photos/seed/portfolio-04/800/500",
+    "repo_url": "https://github.com/bruno-costa95",
+    "demo_url": "",
+    "privado": false,
+    "criado_em": "2026-05-30T12:00:00.000Z"
+  }
+]

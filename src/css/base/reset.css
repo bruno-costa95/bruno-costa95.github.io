@@ -38,6 +38,8 @@
 
   /* Layout */
   --container-max-width: 1200px;
+  --sidebar-width: 20%; /* menu fixo do desktop */
+  --icon-filter: brightness(0) invert(1);
   --shadow: 0px 1px 20px rgba(0, 0, 0, 1);
 }
 
@@ -46,13 +48,14 @@
     --background: #000121;
     --inner: #ece9e9;
     --text: #f3ebeb;
-    --transparent: linear-gradient(180deg,rgba(184, 255, 255, 1) 0%, rgba(148, 187, 233, 1) 100%);
+    --transparent: #ffffff14;
     /* Main */
     --primary: #005BFF;
     --secondary: #01F4FD;
       
     /* Layout */
     --shadow: 0px 1px 20px rgb(255, 255, 255);
+    --icon-filter: none;
   }
 }
 
@@ -71,10 +74,27 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Aplicada ao <html> enquanto a gaveta do menu está aberta. */
+.no-scroll {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
+}
+
 body {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100%;
   overflow-x: hidden;
 
   font-family: var(--font-main);
@@ -150,6 +170,4 @@ select:-webkit-autofill {
 .hidden {
   opacity: 0;
   visibility: hidden;
-  /* transform: translateY(-20px); */
-  /* transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease; */
 }

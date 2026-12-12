@@ -1,0 +1,156 @@
+/* Mobile first: gaveta que entra pela direita. */
+.toggle-btn {
+  position: fixed;
+  top: 10%;
+  right: 0;
+  z-index: 101;
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  padding: var(--sm);
+  border-radius: 100% 0 0 100%;
+  background-color: var(--secondary);
+  cursor: pointer;
+}
+
+.toggle-img {
+  width: 2.25rem;
+  /* O ícone é cinza-escuro; no tema claro o botão é azul e pede o ícone branco. */
+  filter: var(--icon-filter);
+  transition: transform 0.2s ease-in-out;
+}
+
+.toggle-img.active {
+  transform: scaleX(-1);
+}
+
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background-color: rgb(0 0 0 / 60%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease-in-out, visibility 0.2s;
+}
+
+.nav-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(80%, 22rem);
+  /* dvh acompanha a barra de endereço do navegador mobile, que o vh ignora. */
+  height: 100dvh;
+  padding: var(--lg) var(--md);
+  overflow-y: auto;
+  background-color: var(--primary);
+  color: var(--text);
+  /* visibility tira o menu fechado da navegação por Tab e dos leitores de tela. */
+  visibility: hidden;
+  transform: translateX(100%);
+  transition: transform 0.2s ease-in-out, visibility 0.2s;
+}
+
+.nav.active {
+  visibility: visible;
+  transform: none;
+}
+
+/* As margens automáticas (aqui e em .nav-list) centralizam o conteúdo sem cortá-lo em telas baixas. */
+.header-frame {
+  width: min(60%, 11rem);
+  margin-top: auto;
+  margin-bottom: var(--md);
+}
+
+.header-img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 100%;
+  object-fit: cover;
+}
+
+.header-title {
+  font-weight: 700;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm);
+  width: 100%;
+  margin-bottom: auto;
+  padding-top: var(--xl);
+  font-size: var(--lg);
+  text-align: center;
+}
+
+.nav-item {
+  display: block;
+  padding: var(--sm) var(--md);
+  border-radius: var(--sm);
+  transition: background-color 0.2s ease-in-out;
+}
+
+.nav-item:hover {
+  background-color: rgb(0 0 0 / 12%);
+}
+
+.nav-item[aria-current] {
+  background-color: rgb(0 0 0 / 20%);
+  font-weight: 700;
+}
+
+.nav :focus-visible,
+.toggle-btn:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: -3px;
+}
+
+/* Desktop: menu fixo à esquerda. Este breakpoint também está em js/utils/breakpoints.js. */
+@media (min-width: 1024px) {
+  .toggle-btn,
+  .nav-backdrop {
+    display: none;
+  }
+
+  .nav {
+    right: auto;
+    left: 0;
+    align-items: flex-start;
+    width: var(--sidebar-width);
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .header-frame {
+    align-self: center;
+  }
+
+  .header-title,
+  .header-text {
+    padding-inline: var(--md);
+  }
+
+  .nav-list {
+    font-size: 1.125rem;
+    text-align: left;
+  }
+
+  /* Reserva o espaço do menu apenas nas páginas que o têm. */
+  .header ~ .main,
+  .header ~ .footer {
+    padding-left: var(--sidebar-width);
+  }
+}

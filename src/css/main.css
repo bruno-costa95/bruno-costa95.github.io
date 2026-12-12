@@ -2,3 +2,6 @@
 @import url('/src/css/base/reset.css');
 
 /* /////// COMPONENTS */
+@import url('/src/components/common/header/header.css');
+@import url('/src/components/common/footer/footer.css');
+@import url('/src/components/common/cookies/cookies.css');
