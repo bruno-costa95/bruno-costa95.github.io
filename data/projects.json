@@ -1,0 +1,64 @@
+{
+  "projects": [
+    {
+      "id": "exemplo-1",
+      "title": "Projeto Exemplo 1",
+      "description": "Texto provisório. Descreva aqui o problema resolvido e o seu papel no projeto.",
+      "image": "https://picsum.photos/seed/portfolio-1/640/400",
+      "tags": ["HTML", "CSS", "JavaScript"],
+      "publishedAt": "2026-11-20",
+      "repoUrl": "https://github.com/brunocosta-devlab",
+      "demoUrl": null
+    },
+    {
+      "id": "exemplo-2",
+      "title": "Projeto Exemplo 2",
+      "description": "Texto provisório. Descreva aqui o problema resolvido e o seu papel no projeto.",
+      "image": "https://picsum.photos/seed/portfolio-2/640/400",
+      "tags": ["React", "Node.js"],
+      "publishedAt": "2026-10-05",
+      "repoUrl": "https://github.com/brunocosta-devlab",
+      "demoUrl": null
+    },
+    {
+      "id": "exemplo-3",
+      "title": "Projeto Exemplo 3",
+      "description": "Texto provisório. Descreva aqui o problema resolvido e o seu papel no projeto.",
+      "image": "https://picsum.photos/seed/portfolio-3/640/400",
+      "tags": ["Python", "SQL"],
+      "publishedAt": "2026-08-18",
+      "repoUrl": "https://github.com/brunocosta-devlab",
+      "demoUrl": null
+    },
+    {
+      "id": "exemplo-4",
+      "title": "Projeto Exemplo 4",
+      "description": "Texto provisório. Descreva aqui o problema resolvido e o seu papel no projeto.",
+      "image": "https://picsum.photos/seed/portfolio-4/640/400",
+      "tags": ["Java", "Spring"],
+      "publishedAt": "2026-06-30",
+      "repoUrl": "https://github.com/brunocosta-devlab",
+      "demoUrl": null
+    },
+    {
+      "id": "exemplo-5",
+      "title": "Projeto Exemplo 5",
+      "description": "Texto provisório. Descreva aqui o problema resolvido e o seu papel no projeto.",
+      "image": "https://picsum.photos/seed/portfolio-5/640/400",
+      "tags": ["Docker", "Linux"],
+      "publishedAt": "2026-04-12",
+      "repoUrl": "https://github.com/brunocosta-devlab",
+      "demoUrl": null
+    },
+    {
+      "id": "exemplo-6",
+      "title": "Projeto Exemplo 6",
+      "description": "Mais antigo que os outros cinco: não aparece no carrossel, que mostra só os mais recentes.",
+      "image": "https://picsum.photos/seed/portfolio-6/640/400",
+      "tags": ["PHP"],
+      "publishedAt": "2026-01-25",
+      "repoUrl": "https://github.com/brunocosta-devlab",
+      "demoUrl": null
+    }
+  ]
+}

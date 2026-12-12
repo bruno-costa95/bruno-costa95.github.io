@@ -1,298 +1,623 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+/*
+ * Mobile first: as regras base valem para telas pequenas e as media queries só acrescentam.
+ * Breakpoints: 40rem (tablet) e 64rem (desktop, com menu lateral fixo).
+ * O de 64rem também está em js/navigation.js; altere os dois juntos.
+ */
+
+/* ---------- Tokens ---------- */
+:root {
+  color-scheme: dark;
+
+  --color-bg: #0f172a;
+  --color-surface: #18233a;
+  --color-border: #2c3a55;
+  --color-text: #e2e8f0;
+  --color-text-muted: #a9b6ca;
+  /* Azul da marca para preenchimentos; a variação clara dá contraste AA em textos. */
+  --color-primary: #1e88e5;
+  --color-primary-light: #64b5f6;
+  --color-on-primary: #08111f;
+
+  --topbar-height: 3.75rem;
+  --sidebar-width: 17rem;
+  --gutter: 1.25rem;
+  --radius: 0.875rem;
+  --transition: 0.2s ease;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-    scroll-behavior: smooth;
-}
-
-:root {
-    --primary-color: #1E88E5;
-    --secondary-color: #00ACC1;
-    --bg-color: #37474F;
-    --dark-color: #0f172a;
-    --light-color: #e2e8f0;
-    --white: #ffffff;
-    --black: #000000;
-    --transparent: #ffffff1a;
+  scroll-behavior: smooth;
+  /* Impede que a barra superior fixa cubra o título ao navegar por âncora. */
+  scroll-padding-top: var(--topbar-height);
 }
 
 body {
-    background-color: var(--dark-color);
-    color: var(--light-color);
-    width: 100vw;
-    overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  line-height: 1.6;
 }
 
-/* Mobile First */
-header{
-    width: 100vw;
-    display: none;
+ul {
+  list-style: none;
 }
 
-.profile-photo {
-    aspect-ratio: 1/1;
-    min-height: 100px;
-    max-height: 300px;
-    min-width: 100px;
-    max-width: 300px;
-    object-fit: cover;
-    border-radius: 50%;
-    box-shadow: 0 0 5px var(--secondary-color);
+a {
+  color: inherit;
 }
 
-main {
-    height: 100vh;
-    width: 100vw;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
+button {
+  font: inherit;
+  color: inherit;
 }
 
-main h1 {
-    font-size: 3rem;
-    color: var(--primary-color);
-    font-weight: 600;
+img {
+  display: block;
+  max-width: 100%;
 }
 
-main p {
-    font-size: 1.5rem;
-    color: var(--light-color);
-    font-weight: 200;
+/* Garante que o atributo hidden prevaleça sobre qualquer display definido abaixo. */
+[hidden] {
+  display: none !important;
 }
 
-.about {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 90vw;
+:focus-visible {
+  outline: 3px solid var(--color-primary-light);
+  outline-offset: 3px;
 }
 
-.about h2 {
-    color: var(--primary-color);
-    margin-bottom: 0.5rem;
-    font-weight: 600;
+/* O <main> só recebe foco pelo link "Pular para o conteúdo"; contornar a página toda não ajuda. */
+main:focus {
+  outline: none;
 }
 
-.about p {
-    color: var(--light-color);
-    letter-spacing: 0.2ch;
-    border: 1px solid var(--transparent);
-    border-radius: 5px;
-    padding: 1rem;
+/* ---------- Utilitários ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.projects {
-    width: 90vw;
-    margin-top: 1rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
 
-.project-cards {
-    width: 90vw;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    justify-content: center;
-    align-items: center;
+.icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
 }
 
-.projects h2 {
-    color: var(--primary-color);
-    margin-bottom: 1rem;
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  transform: translateY(-200%);
 }
 
+.skip-link:focus {
+  transform: none;
+}
+
+/* 2.75rem = 44px, área de toque confortável. */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.icon-button:hover {
+  border-color: var(--color-primary-light);
+  color: var(--color-primary-light);
+}
+
+.icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.button:hover {
+  border-color: var(--color-primary-light);
+}
+
+.button--primary {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.button--primary:hover {
+  background-color: var(--color-primary-light);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- Barra superior (mobile) ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--topbar-height);
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+/* ---------- Menu lateral: drawer no mobile ---------- */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: min(var(--sidebar-width), 85vw);
+  padding: 1.5rem var(--gutter);
+  overflow-y: auto;
+  border-right: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  /* visibility, além do transform, tira o menu fechado da tabulação e da leitura de tela. */
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease, visibility 0.25s;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background-color: rgb(3 8 18 / 70%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+/* A classe drawer-open é aplicada ao <html> por js/navigation.js. */
+.drawer-open {
+  overflow: hidden;
+}
+
+.drawer-open .sidebar {
+  visibility: visible;
+  transform: none;
+  /* Sem isto, o foco não entraria no drawer: visibility ainda seria "hidden" ao abrir. */
+  transition: transform 0.25s ease, visibility 0s;
+}
+
+.drawer-open .backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sidebar__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.sidebar__role {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.sidebar__social {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.menu {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.menu a {
+  display: block;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.menu a:hover {
+  color: var(--color-text);
+}
+
+.menu a[aria-current] {
+  background-color: rgb(30 136 229 / 18%);
+  color: var(--color-primary-light);
+}
+
+/* ---------- Seções ---------- */
+.section {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 3.5rem var(--gutter);
+}
+
+/* O carrossel ocupa a largura toda, para os cards laterais chegarem à borda da tela. */
+.section--wide {
+  max-width: 80rem;
+  padding-inline: 0;
+}
+
+/* Título e mensagens continuam alinhados com as demais seções. */
+.section--wide > :not(.carousel) {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+h2 {
+  margin-bottom: 1rem;
+  color: var(--color-primary-light);
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  /* svh desconta a barra de endereço do navegador mobile, que o vh ignora. */
+  min-height: calc(100svh - var(--topbar-height));
+  text-align: center;
+}
+
+.hero__photo {
+  flex: none;
+  width: clamp(11rem, 50vw, 18rem);
+  height: auto;
+  aspect-ratio: 1;
+  border: 3px solid var(--color-primary);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 1.8rem + 3.5vw, 4.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero__role {
+  margin-top: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.about__text {
+  max-width: 65ch;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.projects__status {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Carrossel ---------- */
+.carousel__stage {
+  /* Deslocamento do card vizinho, em larguras de card. Também é lido por js/carousel.js. */
+  --near-step: 0.95;
+  /* Deslocamento extra dos cards da ponta, que ficam parcialmente atrás dos vizinhos. */
+  --far-step: 0.4;
+
+  container-type: inline-size;
+  display: grid;
+  padding-block: 1rem;
+  overflow: hidden;
+  cursor: grab;
+  /* O navegador cuida da rolagem vertical; o gesto horizontal fica com o carrossel. */
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.carousel__stage.is-dragging {
+  cursor: grabbing;
+}
+
+/* --side, --near e --far são atualizadas por js/carousel.js a cada quadro. */
 .card {
-    aspect-ratio: 3/2;
-    width: 300px;
-    height: auto;
-    border: 1px solid var(--transparent);
-    border-radius: 1rem;
+  --side: 0;
+  --near: 0;
+  --far: 0;
+
+  /* Todos na mesma célula: a altura do palco acompanha o card mais alto. */
+  grid-area: 1 / 1;
+  justify-self: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(72cqi, 18rem);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  transform: translateX(calc(var(--side) * (var(--near) * var(--near-step) + var(--far) * var(--far-step)) * 100%))
+    scale(calc(1 - var(--near) * 0.2 - var(--far) * 0.14));
 }
 
-.card img {
-    filter: blur(1px);
-    border-radius: 1rem 1rem 0 0;
-    border: 1px solid var(--transparent);
-    aspect-ratio: 3/2;
-    height: auto;
-    width: 300px;
-    object-fit: cover;
+/* Escurece os cards fora do centro sem torná-los transparentes, pois eles se sobrepõem. */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-bg);
+  opacity: calc(var(--near) * 0.4 + var(--far) * 0.3);
+  pointer-events: none;
 }
 
-.card h3 {
-    color: var(--secondary-color);
-    margin-bottom: 0.5rem;
-    font-size: 1.25rem;
-    padding: 0 1rem;
+.card.is-active {
+  border-color: var(--color-primary);
 }
 
-.card p {
-    color: var(--light-color);
-    font-size: 1rem;
-    padding: 0 1rem 1rem 1rem;
+.card:not(.is-active) {
+  cursor: pointer;
 }
 
+.card__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-border);
+  object-fit: cover;
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1.125rem;
+}
+
+.card__title {
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.card__description {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.card__tags li {
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+}
+
+.card__links {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: auto;
+}
+
+.card__link {
+  padding-block: 0.5rem;
+  color: var(--color-primary-light);
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.card__link:focus-visible {
+  outline-offset: 0;
+}
+
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.carousel__dots {
+  display: flex;
+}
+
+/* O botão é maior que o ponto visível (::before) para facilitar o toque. */
+.carousel__dot {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.carousel__dot::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background-color: #60708d;
+  transition: width var(--transition), background-color var(--transition);
+}
+
+.carousel__dot[aria-current]::before {
+  width: 1.375rem;
+  background-color: var(--color-primary-light);
+}
+
+/* ---------- Contato e rodapé ---------- */
 .contact {
-    width: 90vw;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 1rem;
+  /* Com o rodapé, passa de meia tela, para o menu marcar "Contato" no fim da página. */
+  min-height: 60svh;
 }
 
-.contact h2 {
-    margin-bottom: 1rem;
-    color: var(--primary-color);
+.contact__links {
+  display: grid;
+  gap: 0.75rem;
 }
 
-.contacts-links {
-    display: flex;
-    gap: 1rem;
-    background-color: var(--transparent);
-    padding: 1rem;
-    border-radius: 5px;
+.contact__links a {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--transition), color var(--transition);
 }
 
-.contacts-links a {
-    display: inline-block;
-    width: 50px;
-    height: 50px;
-    text-indent: -9999px;
+.contact__links a:hover {
+  border-color: var(--color-primary-light);
+  color: var(--color-primary-light);
 }
 
-#linkedin a {
-    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' fill='%230077B5' viewBox='0 0 24 24'><path d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.04-1.852-3.04-1.853 0-2.136 1.445-2.136 2.939v5.67H9.352V9h3.414v1.561h.049c.476-.9 1.637-1.852 3.372-1.852 3.605 0 4.27 2.373 4.27 5.459v6.284zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM6.815 20.452H3.857V9h2.958v11.452z'/></svg>");
-    background-size: cover;
+.footer {
+  padding: 1.5rem var(--gutter);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-align: center;
 }
 
-#github a {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' fill='%23181717' viewBox='0 0 24 24'><path d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z'/></svg>");
-    background-size: cover;
+/* ---------- Tablet ---------- */
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 2rem;
+  }
+
+  .contact__links {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-#whatsapp a {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' fill='%2325D366' viewBox='0 0 24 24'><path d='M12 .5C5.648.5.5 5.648.5 12c0 2.117.552 4.173 1.598 5.994L.5 23.5l5.646-1.565A11.43 11.43 0 0012 23.5c6.352 0 11.5-5.148 11.5-11.5S18.352.5 12 .5zm0 21c-1.83 0-3.61-.497-5.158-1.437l-.37-.222-3.353.93.93-3.353-.222-.37A9.448 9.448 0 012.5 12c0-5.238 4.262-9.5 9.5-9.5s9.5 4.262 9.5 9.5-4.262 9.5-9.5 9.5zm5.28-7.102c-.29-.145-1.71-.843-1.976-.938-.266-.099-.46-.145-.655.145-.19.285-.75.938-.918 1.128-.17.19-.34.213-.63.072-.29-.145-1.225-.45-2.333-1.43-.86-.765-1.44-1.71-1.61-2-.17-.285-.018-.44.127-.585.13-.13.29-.34.436-.51.145-.17.193-.29.29-.48.097-.19.048-.36-.024-.51-.072-.145-.654-1.57-.897-2.154-.236-.567-.477-.49-.654-.497-.17-.007-.363-.007-.556-.007-.193 0-.51.073-.777.363-.266.285-1.02.997-1.02 2.43 0 1.433 1.043 2.82 1.188 3.013.145.19 2.055 3.137 4.977 4.4.696.3 1.238.48 1.662.615.698.223 1.335.192 1.837.117.56-.083 1.71-.7 1.95-1.377.236-.67.236-1.243.166-1.377-.073-.135-.266-.215-.556-.36z'/></svg>");
-    background-size: cover;
+/* O card depende da largura do palco, e não da tela, porque no desktop o menu ocupa parte dela. */
+@container (min-width: 40rem) {
+  .card {
+    width: clamp(15rem, 30cqi, 22rem);
+  }
 }
 
-footer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--transparent);
-    color: var(--light-color);
-    font-size: 0.75rem;
-    padding: 0.25rem 0.25rem;
+/* ---------- Desktop: menu lateral fixo ---------- */
+@media (min-width: 64rem) {
+  :root {
+    --gutter: 3rem;
+  }
+
+  html {
+    scroll-padding-top: 0;
+  }
+
+  .topbar,
+  .backdrop,
+  .sidebar__close {
+    display: none;
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+    padding: 2.5rem 1.5rem;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .page {
+    margin-left: var(--sidebar-width);
+  }
+
+  .section {
+    padding-block: 5rem;
+  }
+
+  .hero {
+    flex-direction: row;
+    gap: 4rem;
+    min-height: 100svh;
+    text-align: left;
+  }
+
+  .hero__actions {
+    justify-content: flex-start;
+  }
 }
 
-@media screen and (min-width: 738px) {
-    body{
-        width: 100vw;
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+/* ---------- Preferência por menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-    main{
-        width: 30vw;
-        height: 70vh;
-        position: absolute;
-        left: 0;
-    }
-
-    .about, .projects{
-        width: 75vw;
-        min-height: 90vh;
-        position: absolute;
-        right: 0;
-        padding: 5rem;
-    }
-
-    h2{
-        font-size: 3.5rem;
-        margin-bottom: 0.5rem;
-    }
-
-    p{
-        font-size: 1.25rem;
-        letter-spacing: 0.2ch;
-    }
-
-    .project-cards{
-        width: 50%;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .card{
-        width: fit-content;
-        cursor: pointer;
-        transition: 0.2s ease;
-    }
-
-    .card:hover{
-        transform: translate(0, -5px) scale(1.05);
-        box-shadow: 0px 0px 1px 1px var(--secondary-color);
-        transition: 0.2s ease;
-    }
-
-    .card img{
-        width: 250px;
-    }
-
-    .contact{
-        position: absolute;
-        top: 0;
-    }
-
-    .contact h2{
-        display: none;
-    }
-
-    .contacts-links{
-        width: 100vw;
-        gap: 2rem;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .contacts-links a{
-        transition: 0.2s ease;
-    }
-
-    .contacts-links a:hover{
-        transition: 0.2s ease;
-        transform: translate(0px, -5px) scale(1.25);
-    }
-
-    .off{
-        display: none;
-    }
-
-    footer{
-        width: 100vw;
-        position: fixed;
-        bottom: 0;
-    }
-
-    footer p{
-        font-size: 1rem;
-        font-weight: 200;
-    }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
 }
